@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-projectrobot_dreams_vite_ts</title>
+  </head>
+  <body>
+    <main style="max-width:900px;margin:24px auto;font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;">
+      <h1>Tasks</h1>
+
+      <section style="display:flex;gap:24px;align-items:flex-start;">
+        <div style="flex:1;">
+          <h2>Existing tasks</h2>
+          <ul id="tasks-list" style="list-style: none; padding:0; margin:0;">
+            <li>Loading tasks…</li>
+          </ul>
+        </div>
+
+        <div style="width:340px;">
+          <h2>Create task</h2>
+          <form id="task-form">
+            <div style="margin-bottom:8px;">
+              <label for="title">Title</label><br />
+              <input id="title" name="title" type="text" required style="width:100%;" />
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <label for="description">Description</label><br />
+              <textarea id="description" name="description" rows="3" style="width:100%;"></textarea>
+            </div>
+
+            <div style="margin-bottom:8px; display:flex; gap:8px;">
+              <div style="flex:1;">
+                <label for="status">Status</label><br />
+                <select id="status" name="status" style="width:100%;">
+                  <option value="todo">Todo</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </div>
+
+              <div style="width:120px;">
+                <label for="priority">Priority</label><br />
+                <select id="priority" name="priority" style="width:100%;">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <label for="deadline">Deadline</label><br />
+              <input id="deadline" name="deadline" type="date" style="width:100%;" />
+            </div>
+
+            <div>
+              <button id="create-task-btn" type="submit">Create task</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
