@@ -1,0 +1,46 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+input, textarea, select, button {
+  font: inherit;
+}
+
+input, textarea, select {
+  padding: 6px 8px;
+  border: 1px solid #ccd0d5;
+  border-radius: 4px;
+}
+
+.errorInput {
+  border-color: #e53935 !important;
+  box-shadow: 0 0 0 3px rgba(229,57,53,0.08);
+}
+
+.errorText {
+  color: #e53935;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}

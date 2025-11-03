@@ -1,16 +1,17 @@
 export type TaskStatus = 'todo' | 'in-progress' | 'done';
 export type TaskPriority = 'low' | 'medium' | 'high';
-export type TaskIdType = number;
+export type TaskIdType = string;
+export type DateInString = string;
 
 export interface Task {
   id?: TaskIdType;
   title: string;
   description?: string;
-  createdAt?: Date
+  createdAt?: DateInString
   status?: TaskStatus;
   priority?: TaskPriority;
-  deadline?: Date;
-  dueDate?: string;
+  deadline?: DateInString;
+  dueDate?: DateInString;
 }
 
 const BASE_URL = (import.meta && typeof import.meta.env !== 'undefined' && (import.meta.env as any).VITE_API_URL) || 'http://localhost:3000';
@@ -24,7 +25,7 @@ async function handleResponse<T>(res: Response): Promise<T> {
 }
 
 export async function createTask(payload: Omit<Task, 'id' | 'createdAt'>): Promise<Task> {
-  const task: Task = { ...payload, createdAt: new Date() };
+  const task: Task = { ...payload, createdAt: new Date().toISOString() };
   const res = await fetch(`${BASE_URL}/tasks`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

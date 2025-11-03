@@ -1,13 +1,15 @@
-import React, {useEffect} from 'react';
+import {useEffect} from 'react';
+import type {FC} from 'react';
 
 import {useForm} from 'react-hook-form';
 import {z} from 'zod';
 import {zodResolver} from '@hookform/resolvers/zod';
 
-import {listTasks, createTask} from "../../api/tasksApi.ts"
+import {listTasks, createTask, type Task} from "../../api/tasksApi.ts"
 import styles from './CreateTaskForm.module.scss';
 
 export const createTaskSchema = z.object({
+  id: z.string().optional(),
   title: z.string().min(3, {message: 'Title is required'}).max(120, {message: 'Title is too long'}),
   description: z.string().max(255, {message: 'Description is too long'}).or(z.literal('')).optional(),
   status: z.enum(['todo', 'in-progress', 'done']),
@@ -22,19 +24,15 @@ export const createTaskSchema = z.object({
   createdAt: z.string().optional()
 });
 
-export type TaskPayload = z.infer<typeof createTaskSchema> & { createdAt?: string };
+type TaskFormData = z.infer<typeof createTaskSchema>;
 
-type Props = {
-  onCreate?: (task: TaskPayload) => void;
-};
-
-const CreateTaskForm: React.FC<Props> = ({onCreate}) => {
+const CreateTaskForm: FC = () => {
   const {
     register,
     handleSubmit,
     formState: {errors, isValid, isSubmitting},
     reset,
-  } = useForm<TaskPayload>({
+  } = useForm<TaskFormData>({
     resolver: zodResolver(createTaskSchema),
     mode: 'onChange',
     defaultValues: {
@@ -46,21 +44,15 @@ const CreateTaskForm: React.FC<Props> = ({onCreate}) => {
     },
   });
 
-  const onSubmit = async (data: TaskPayload) => {
-    console.log('Submitting task:', data);
-    const payload: TaskPayload = {
-      ...data,
-      createdAt: new Date().toISOString(),
-    };
+  const onSubmit = async (data: Task) => {
     try {
-      await createTask(payload);
-    } catch (err) {
-      console.error(err);
-      alert('Failed to create task. See console for details.');
+      const newTask = await createTask(data);
+      console.log('Task created:', newTask);
+      reset();
+    } catch (error) {
+      console.error('Error creating task:', error);
     }
-    if (onCreate) onCreate(payload);
-    reset();
-  };
+  }
 
   useEffect(() => {
     const fetchTasks = async () => {
